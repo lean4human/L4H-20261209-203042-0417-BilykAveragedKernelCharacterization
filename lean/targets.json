@@ -9,5 +9,38 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-203042-0417-BilykAveragedKernelCharacterization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every ambient dimension $d\\ge 2$, every arity $n\\ge 3$, and every continuous, symmetric, rotationally invariant real kernel $K$ on $(S^{d-1})^n$, does normalized surface measure $\\sigma$ globally minimize the energy $I_K$ over all Borel probability measures on $S^{d-1}$ if and only if the averaged two-input kernel $U_K^{\\sigma^{n-2}}$ is conditionally positive definite?",
+          "title": "Bilyk et al.’s averaged-kernel conjecture for multivariate spherical energy",
+          "value": "The conjecture asks whether averaging all but two inputs retains enough information to decide global minimization of the multivariate energy by surface measure."
+        },
+        "zh": {
+          "statement": "对每个环境维数 $d\\ge 2$、每个变量数 $n\\ge 3$，以及 $(S^{d-1})^n$ 上每个连续、对称且旋转不变的实值核 $K$，归一化球面测度 $\\sigma$ 在 $S^{d-1}$ 上全体 Borel 概率测度中全局极小化能量 $I_K$，是否等价于平均二元核 $U_K^{\\sigma^{n-2}}$ 条件正定？",
+          "title": "Bilyk 等人的球面多元能量平均核猜想",
+          "value": "该猜想询问，对除两个变量以外的其余变量取平均后，所得二元核是否仍包含足够的信息，以判定球面均匀测度能否全局极小化多元能量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitriy Bilyk",
+          "Damir Ferizović",
+          "Alexey Glazyrin",
+          "Ryan Matzke",
+          "Josiah Park",
+          "Oleksandr Vlasiuk"
+        ],
+        "locator": "arXiv:2104.03410v1, §5, p. 15, paragraph beginning “We suspect that the property that σ minimizes” before Theorem 5.3, and the paragraph immediately following Theorem 5.3.",
+        "path": "README.md",
+        "prior_credit": "Bilyk, Ferizović, Glazyrin, Matzke, Park, and Vlasiuk posed the equivalence and proved the necessary condition in Theorem 5.3(i). Their Theorem 5.3(ii) gives a local minimization conclusion under uniqueness for the pair energy. The cited TrureTuring declaration refutes the universal equivalence using an admissible three-input kernel on the sphere in ambient dimension three.",
+        "revision": "3750f3ce296599722cb0d2a1445d58a905b01bba",
+        "sha256": "a10ebfe2ae73095ecbffb94d3a57ac93935162ba6ce681d7d5d7b83205793c41"
+      },
+      "state": "preparing",
+      "target_digest": "63d006b1495e782cedc4f5a800a096bd7f94fb8d5523f680ebe2295be6ea1225"
+    }
+  }
 }
