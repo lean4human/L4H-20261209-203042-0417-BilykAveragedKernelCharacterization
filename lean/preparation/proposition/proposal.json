@@ -1,0 +1,128 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every ambient dimension $d\\ge 2$, every arity $n\\ge 3$",
+      "id": "range",
+      "lean_fragment": "∀ d ≥ 2, ∀ m, ∀ K : (Fin (m + 3) → BilykAveragedKernel.S d) → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S=S^{d-1}\\subset\\mathbb R^d$ be the unit sphere and let $\\mathcal P(S)$ be its Borel probability measures.",
+      "id": "sphere",
+      "lean_fragment": "abbrev BilykAveragedKernel.S (d : ℕ) := Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "normalized surface measure $\\sigma$ globally minimize the energy $I_K$",
+      "id": "surface-probability",
+      "lean_fragment": "noncomputable def BilykAveragedKernel.sigma (d : ℕ) : Measure (BilykAveragedKernel.S d) :=\n  ((volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere Set.univ)⁻¹ •\n    (volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Symmetry means invariance under permutations of the inputs. As in equation (5.1), rotational invariance means that $K$ depends only on the Gram matrix $(\\langle x_i,x_j\\rangle)_{i,j=1}^n$. Equivalently, $K$ is invariant under simultaneous orthogonal transformations of all inputs.",
+      "id": "admissibility",
+      "lean_fragment": "(K : (Fin n → BilykAveragedKernel.S d) → ℝ) : Prop :=\n  Continuous K ∧\n  (∀ π : Equiv.Perm (Fin n), ∀ x, K (x ∘ π) = K x) ∧\n  (∀ V : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d),\n    ∀ x, K (fun i => BilykAveragedKernel.sphereAction V (x i)) = K x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_K(\\mu)=\\int_{S^n} K(x_1,\\ldots,x_n)\\,d\\mu^{\\otimes n}(x_1,\\ldots,x_n),",
+      "id": "energy",
+      "lean_fragment": "noncomputable def BilykAveragedKernel.energy {d n : ℕ}\n    (K : (Fin n → BilykAveragedKernel.S d) → ℝ) (μ : Measure (BilykAveragedKernel.S d)) : ℝ :=\n  ∫ x, K x ∂Measure.pi (fun _ : Fin n => μ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_K^{\\sigma^{n-2}}(x,y)=\n\\int_{S^{n-2}} K(z_1,\\ldots,z_{n-2},x,y)\\,d\\sigma^{\\otimes(n-2)}(z_1,\\ldots,z_{n-2}).",
+      "id": "averaging",
+      "lean_fragment": "noncomputable def BilykAveragedKernel.avgKernel {d m : ℕ}\n    (K : (Fin (m + 2) → BilykAveragedKernel.S d) → ℝ)\n    (x y : BilykAveragedKernel.S d) : ℝ :=\n  ∫ z : Fin m → BilykAveragedKernel.S d, K (Fin.append (m := m) (n := 2) z ![x, y])\n    ∂Measure.pi (fun _ : Fin m => BilykAveragedKernel.sigma d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Global minimization by $\\sigma$ means $I_K(\\sigma)\\le I_K(\\mu)$ for every $\\mu\\in\\mathcal P(S)$.",
+      "id": "global-minimum",
+      "lean_fragment": "def BilykAveragedKernel.IsMinimizer {d n : ℕ}\n    (K : (Fin n → BilykAveragedKernel.S d) → ℝ) (μ₀ : Measure (BilykAveragedKernel.S d)) : Prop :=\n  ∀ μ : Measure (BilykAveragedKernel.S d), IsProbabilityMeasure μ →\n    BilykAveragedKernel.energy K μ₀ ≤ BilykAveragedKernel.energy K μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conditional positive definiteness of the symmetric pair kernel $U=U_K^{\\sigma^{n-2}}$ means\n$$\n\\int_S\\int_S U(x,y)\\,d\\nu(y)\\,d\\nu(x)\\ge 0\n\\qquad\n\\text{for every finite signed Borel measure }\\nu\\text{ on }S\\text{ with }\\nu(S)=0.",
+      "id": "conditional-positive-definiteness",
+      "lean_fragment": "def BilykAveragedKernel.IsCondPosDef {d : ℕ}\n    (U : BilykAveragedKernel.S d → BilykAveragedKernel.S d → ℝ) : Prop :=\n  ∀ μ₁ μ₂ : Measure (BilykAveragedKernel.S d), IsFiniteMeasure μ₁ → IsFiniteMeasure μ₂ →\n    μ₁ Set.univ = μ₂ Set.univ →\n    0 ≤ (∫ x, ∫ y, U x y ∂μ₁ ∂μ₁) -\n      2 * (∫ x, ∫ y, U x y ∂μ₂ ∂μ₁) + (∫ x, ∫ y, U x y ∂μ₂ ∂μ₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every ambient dimension $d\\ge 2$, every arity $n\\ge 3$, and every continuous, symmetric, rotationally invariant real kernel $K$ on $(S^{d-1})^n$, does normalized surface measure $\\sigma$ globally minimize the energy $I_K$ over all Borel probability measures on $S^{d-1}$ if and only if the averaged two-input kernel $U_K^{\\sigma^{n-2}}$ is conditionally positive definite?",
+      "id": "biconditional",
+      "lean_fragment": "∀ d ≥ 2, ∀ m, ∀ K : (Fin (m + 3) → BilykAveragedKernel.S d) → ℝ,\n    BilykAveragedKernel.IsAdmissible K →\n      (BilykAveragedKernel.IsMinimizer K (BilykAveragedKernel.sigma d) ↔\n        BilykAveragedKernel.IsCondPosDef (BilykAveragedKernel.avgKernel (m := m + 1) K))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3750f3ce296599722cb0d2a1445d58a905b01bba",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target preserves the universal biconditional and expresses the signed mass-zero test as a difference of finite positive measures with equal total mass.",
+      "credit": "Dmitriy Bilyk, Damir Ferizović, Alexey Glazyrin, Ryan Matzke, Josiah Park and Oleksandr Vlasiuk proposed the conjecture and proved its necessary direction in Theorem 5.3(i). The fixed TrureTuring declaration supplies the refutation.",
+      "motivation": "Averaging all but two arguments gives a pair energy that detects a necessary condition for spherical energy minimization. The conjecture asks about global sufficiency.",
+      "statement": "For every ambient dimension $d\\ge 2$, every arity $n\\ge 3$, and every continuous, symmetric, rotationally invariant real kernel $K$ on $(S^{d-1})^n$, does normalized surface measure $\\sigma$ globally minimize the energy $I_K$ over all Borel probability measures on $S^{d-1}$ if and only if the averaged two-input kernel $U_K^{\\sigma^{n-2}}$ is conditionally positive definite?",
+      "title": "Bilyk et al.’s averaged-kernel conjecture for multivariate spherical energy"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题保留全称等价关系，并以两个总质量相同的有限正测度之差表达零总质量带符号测度的检验。",
+      "credit": "Dmitriy Bilyk、Damir Ferizović、Alexey Glazyrin、Ryan Matzke、Josiah Park 和 Oleksandr Vlasiuk 提出该猜想，并在定理 5.3(i) 证明必要方向。固定 TrureTuring 声明给出反例。",
+      "motivation": "把除两个变量外的输入按归一化球面测度取平均，可以检出多元球面能量极小化的必要条件。猜想问该条件能否保证全局极小。",
+      "statement": "对每个环境维数 $d\\ge 2$、每个变量数 $n\\ge 3$，以及 $(S^{d-1})^n$ 上每个连续、对称且旋转不变的实值核 $K$，归一化球面测度 $\\sigma$ 在 $S^{d-1}$ 上全体 Borel 概率测度中全局极小化能量 $I_K$，是否等价于平均二元核 $U_K^{\\sigma^{n-2}}$ 条件正定？",
+      "title": "Bilyk 等人的球面多元能量平均核猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-203042-0417-BilykAveragedKernelCharacterization",
+  "review_scope": {
+    "boundary_cases": "The target includes d equal to two and n equal to three, where one input is averaged. Equal-mass pairs include the zero pair, and minimizer ties are allowed.",
+    "correspondence": {
+      "conclusion": "Normalized uniform surface measure globally minimizes the multivariate energy if and only if its surface-averaged pair kernel is conditionally positive definite.",
+      "correspondence": "The sphere subtype, normalized surface measure, product integral, Fin.append averaging and equal-mass cross-term formula match the frozen manuscript.",
+      "definitions": "The manuscript follows the sphere setup and Gram invariance of §5, the product energy and potential (2.3)–(2.5), and the mass-zero test of Definition 2.1.",
+      "hypotheses": "The real n-input kernel for d ≥ 2 and n ≥ 3 is continuous, permutation symmetric and invariant under a common orthogonal map.",
+      "reviewer": "site-review-Ax0HSTy6S4sCKXQVOcpuLYhLiwqtSW7H56zbEbEfWRI",
+      "scope": "The target spells out d ≥ 2 and n ≥ 3. The conjecture paragraph is in the §5 sphere setting and has no separate d = 1 discussion.",
+      "source_statement": "The paragraphs immediately before and after Theorem 5.3 in §5 of arXiv:2104.03410v1 state the conjecture and identify its unanswered global converse."
+    },
+    "dependencies": "The target uses Mathlib for Euclidean geometry, orthogonal maps, normalization and integrals. Theorems from the source and the later refutation are separate from the target.",
+    "domains": "The domain is the real Euclidean unit sphere. Multivariate competitors are all Borel probabilities, and the pair test is over finite signed Borel measures of mass zero.",
+    "nonvacuity": "Surface and Dirac probabilities exist in the included dimensions, constant kernels satisfy admissibility, and differences of distinct Dirac probabilities give nonzero signed tests.",
+    "preparer": "site-publication-3750f3ce296599722cb0d2a1445d58a905b01bba",
+    "reviewer": "site-review-Ax0HSTy6S4sCKXQVOcpuLYhLiwqtSW7H56zbEbEfWRI",
+    "source_sha256": "a10ebfe2ae73095ecbffb94d3a57ac93935162ba6ce681d7d5d7b83205793c41",
+    "target_digest": "63d006b1495e782cedc4f5a800a096bd7f94fb8d5523f680ebe2295be6ea1225"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitriy Bilyk",
+      "Damir Ferizović",
+      "Alexey Glazyrin",
+      "Ryan Matzke",
+      "Josiah Park",
+      "Oleksandr Vlasiuk"
+    ],
+    "locator": "arXiv:2104.03410v1, §5, p. 15, paragraph beginning “We suspect that the property that σ minimizes” before Theorem 5.3, and the paragraph immediately following Theorem 5.3.",
+    "path": "README.md",
+    "prior_credit": "Bilyk, Ferizović, Glazyrin, Matzke, Park, and Vlasiuk posed the equivalence and proved the necessary condition in Theorem 5.3(i). Their Theorem 5.3(ii) gives a local minimization conclusion under uniqueness for the pair energy. The cited TrureTuring declaration refutes the universal equivalence using an admissible three-input kernel on the sphere in ambient dimension three.",
+    "revision": "3750f3ce296599722cb0d2a1445d58a905b01bba",
+    "sha256": "a10ebfe2ae73095ecbffb94d3a57ac93935162ba6ce681d7d5d7b83205793c41"
+  },
+  "source_digest": "a10ebfe2ae73095ecbffb94d3a57ac93935162ba6ce681d7d5d7b83205793c41",
+  "sources": {
+    "README.md": {
+      "sha256": "a10ebfe2ae73095ecbffb94d3a57ac93935162ba6ce681d7d5d7b83205793c41"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-! The spherical-energy definitions in the fixed TrureTuring MultivariateEnergy/Defs.lean\n(Apache-2.0), adapted to a standalone target for arXiv:2104.03410v1. -/\n\nopen MeasureTheory\n\n/-- The unit sphere in real Euclidean dimension d, with its induced Borel structure. -/\nabbrev BilykAveragedKernel.S (d : ℕ) := Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1\n\n/-- Surface measure obtained by radial disintegration of volume and normalized to mass one. -/\nnoncomputable def BilykAveragedKernel.sigma (d : ℕ) : Measure (BilykAveragedKernel.S d) :=\n  ((volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere Set.univ)⁻¹ •\n    (volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere\n\n/-- The action of an orthogonal transformation on the unit sphere. -/\ndef BilykAveragedKernel.sphereAction {d : ℕ}\n    (V : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))\n    (x : BilykAveragedKernel.S d) : BilykAveragedKernel.S d :=\n  ⟨V x, by simpa only [Metric.mem_sphere, dist_zero_right, V.norm_map] using x.property⟩\n\n/-- The kernel is continuous, symmetric in its inputs, and invariant under all orthogonal maps. -/\ndef BilykAveragedKernel.IsAdmissible {d n : ℕ}\n    (K : (Fin n → BilykAveragedKernel.S d) → ℝ) : Prop :=\n  Continuous K ∧\n  (∀ π : Equiv.Perm (Fin n), ∀ x, K (x ∘ π) = K x) ∧\n  (∀ V : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d),\n    ∀ x, K (fun i => BilykAveragedKernel.sphereAction V (x i)) = K x)\n\n/-- The n-input energy is the integral with respect to the n-fold product measure. -/\nnoncomputable def BilykAveragedKernel.energy {d n : ℕ}\n    (K : (Fin n → BilykAveragedKernel.S d) → ℝ) (μ : Measure (BilykAveragedKernel.S d)) : ℝ :=\n  ∫ x, K x ∂Measure.pi (fun _ : Fin n => μ)\n\n/-- Global minimization over all Borel probability measures on the sphere. -/\ndef BilykAveragedKernel.IsMinimizer {d n : ℕ}\n    (K : (Fin n → BilykAveragedKernel.S d) → ℝ) (μ₀ : Measure (BilykAveragedKernel.S d)) : Prop :=\n  ∀ μ : Measure (BilykAveragedKernel.S d), IsProbabilityMeasure μ →\n    BilykAveragedKernel.energy K μ₀ ≤ BilykAveragedKernel.energy K μ\n\n/-- Integrate the first m inputs against surface probability, leaving the last two free. -/\nnoncomputable def BilykAveragedKernel.avgKernel {d m : ℕ}\n    (K : (Fin (m + 2) → BilykAveragedKernel.S d) → ℝ)\n    (x y : BilykAveragedKernel.S d) : ℝ :=\n  ∫ z : Fin m → BilykAveragedKernel.S d, K (Fin.append (m := m) (n := 2) z ![x, y])\n    ∂Measure.pi (fun _ : Fin m => BilykAveragedKernel.sigma d)\n\n/-- For a symmetric pair kernel, the quadratic energy of μ₁ − μ₂ is nonnegative\nwhenever μ₁ and μ₂ are finite measures with equal mass. -/\ndef BilykAveragedKernel.IsCondPosDef {d : ℕ}\n    (U : BilykAveragedKernel.S d → BilykAveragedKernel.S d → ℝ) : Prop :=\n  ∀ μ₁ μ₂ : Measure (BilykAveragedKernel.S d), IsFiniteMeasure μ₁ → IsFiniteMeasure μ₂ →\n    μ₁ Set.univ = μ₂ Set.univ →\n    0 ≤ (∫ x, ∫ y, U x y ∂μ₁ ∂μ₁) -\n      2 * (∫ x, ∫ y, U x y ∂μ₂ ∂μ₁) + (∫ x, ∫ y, U x y ∂μ₂ ∂μ₂)\n\n/-- The equivalence conjectured immediately before Theorem 5.3, for n = m + 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d ≥ 2, ∀ m, ∀ K : (Fin (m + 3) → BilykAveragedKernel.S d) → ℝ,\n    BilykAveragedKernel.IsAdmissible K →\n      (BilykAveragedKernel.IsMinimizer K (BilykAveragedKernel.sigma d) ↔\n        BilykAveragedKernel.IsCondPosDef (BilykAveragedKernel.avgKernel (m := m + 1) K))\n",
+    "state": "preparing",
+    "target_digest": "63d006b1495e782cedc4f5a800a096bd7f94fb8d5523f680ebe2295be6ea1225"
+  },
+  "target_id": "proposition"
+}
