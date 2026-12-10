@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included, as is arity three, given by m equal to zero.",
+      "clause": "range",
+      "conclusion": "The resulting biconditional is universal for the specified real kernels.",
+      "definitions": "The n inputs are indexed by Fin n, with n given by m plus three.",
+      "dependencies": "The multivariate arity follows the setting after formula (1.3) and the sphere comes from §5.",
+      "hypotheses": "The dimension and arity restrictions precede the admissibility conditions on K.",
+      "nonvacuity": "The zero real kernel gives an admissible instance for every allowed d and m.",
+      "quantifiers": "The target ranges over every natural d at least two and over every natural m.",
+      "scope_and_credit": "The manuscript explicitly adopts d ≥ 2. The conjecture paragraph does not single out d = 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d equal to two the subtype is the unit circle and its Borel structure is well defined.",
+      "clause": "sphere",
+      "conclusion": "The unit sphere is the kernel domain and the support space of the probabilities.",
+      "definitions": "The radius-one metric sphere at the origin of real Euclidean d-space models S^{d−1}.",
+      "dependencies": "The finite dimensional Euclidean sphere supplies the compact domain for the continuous kernel.",
+      "hypotheses": "Its metric and Borel structure are induced by the ambient real Euclidean space.",
+      "nonvacuity": "Each included dimension has coordinate unit vectors, which give sphere points and probability point masses.",
+      "quantifiers": "The construction is defined for every allowed ambient dimension d.",
+      "scope_and_credit": "Section 2 defines Borel probabilities, and §5 specializes its compact metric space to the sphere.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Normalization is defined at the least included dimension d equal to two as well.",
+      "clause": "surface-probability",
+      "conclusion": "The same normalized uniform surface measure is used in the minimizer and averaging conditions.",
+      "definitions": "The volume-induced toSphere measure is scaled by the inverse of its total mass.",
+      "dependencies": "Radial disintegration of Euclidean volume provides rotation invariance, and the scalar makes the mass one.",
+      "hypotheses": "That mass is finite and positive on the radius-one Euclidean sphere for the included dimensions.",
+      "nonvacuity": "Scaling a positive finite spherical volume by its inverse mass gives a probability measure.",
+      "quantifiers": "For every included d the target fixes a particular normalized surface measure on its sphere.",
+      "scope_and_credit": "Section 5 fixes normalized uniform surface measure and denotes it by sigma.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The span-isometry extension includes repeated input vectors and singular Gram matrices.",
+      "clause": "admissibility",
+      "conclusion": "The Gram-matrix description and full orthogonal invariance select the same continuous symmetric kernels.",
+      "definitions": "Tuples with the same Gram matrix admit an isometry of their spans extending to an ambient orthogonal map.",
+      "dependencies": "The Gram equivalence follows from preserving inner products and extending isometries of Euclidean subspaces.",
+      "hypotheses": "The Lean conjunction requires continuity, permutation symmetry and common orthogonal invariance.",
+      "nonvacuity": "Constant real kernels satisfy every invariance test and are continuous.",
+      "quantifiers": "The kernel is invariant under every input permutation and every common orthogonal map.",
+      "scope_and_credit": "The invariance definition is (5.1). The SO(d) argument in (5.3) establishes an invariance consequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to three the energy takes exactly three copies of the probability measure.",
+      "clause": "energy",
+      "conclusion": "The real product integral agrees with the displayed n-input energy I_K.",
+      "definitions": "Measure.pi on Fin n gives the product measure in the repeated mutual energy.",
+      "dependencies": "Finite-measure Fubini justifies the iterated-integral reading given continuity and compactness.",
+      "hypotheses": "Continuity on the compact product sphere makes the kernel bounded and integrable for finite product measures.",
+      "nonvacuity": "The energy applies both to uniform surface measure and to each Dirac competitor.",
+      "quantifiers": "Every spherical probability mu is used once for each of the n arguments.",
+      "scope_and_credit": "The authors define mutual energy in (2.3) and use equal measures in (2.5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to three the target uses m equal to zero and avgKernel integrates one coordinate.",
+      "clause": "averaging",
+      "conclusion": "The average equals the two-input potential of (2.4) with every integrated measure equal to sigma.",
+      "definitions": "Fin.append combines the integrated tuple followed by the ordered pair x and y.",
+      "dependencies": "The averaging product measure has one normalized sphere-measure factor per integrated coordinate.",
+      "hypotheses": "The original kernel is continuous on the compact sphere product and symmetric in all its coordinates.",
+      "nonvacuity": "Probability averaging is defined at each pair of points and preserves any constant kernel value.",
+      "quantifiers": "For every pair x and y the first n minus two coordinates are integrated against surface probability.",
+      "scope_and_credit": "The averaged pair kernel is the potential in (5.4), distinct from the fixed-input slices of Definition 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The competitor sigma gives equality and Dirac competitors with proper support are allowed.",
+      "clause": "global-minimum",
+      "conclusion": "The inequality gives global minimization of the n-input energy and permits ties.",
+      "definitions": "IsMinimizer is the universal energy inequality with the nominated measure on the lesser side.",
+      "dependencies": "The definition uses the sphere probability predicate and the same n-input energy on both sides.",
+      "hypotheses": "The competing measures need only be Borel probability measures and can have arbitrary support.",
+      "nonvacuity": "The probability comparison class contains both surface probability and all point masses.",
+      "quantifiers": "The comparison ranges over all Borel probability measures on the sphere.",
+      "scope_and_credit": "The paragraph after Theorem 5.3 explicitly discusses global minimization of the multivariate energy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal-mass pair can consist of two zero measures and requires no division by the common mass.",
+      "clause": "conditional-positive-definiteness",
+      "conclusion": "The signed quadratic integral expands into two diagonal terms minus twice the common cross term.",
+      "definitions": "Jordan decomposition expresses a mass-zero signed measure as such a difference, and every such difference has mass zero.",
+      "dependencies": "The correspondence uses Jordan decomposition, bilinearity and Fubini applied to the continuous symmetric pair kernel.",
+      "hypotheses": "Symmetry of the averaged kernel identifies its two cross terms, and boundedness ensures finite-measure integrability.",
+      "nonvacuity": "Differences of distinct Dirac probabilities are included and give genuine nonzero signed tests.",
+      "quantifiers": "The test ranges over all finite signed Borel measures of mass zero, encoded by all finite positive pairs of equal total mass.",
+      "scope_and_credit": "Definition 2.1 is applied to the averaged two-input kernel. Definition 2.2 concerns a different slice-wise property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 5.3(i) gives necessity even from a local minimum. Part (ii) assumes a unique global pair minimizer and concludes local minimality.",
+      "clause": "biconditional",
+      "conclusion": "Both directions are retained. The right-hand side also has the equivalent pair-minimizer reading given on p. 14.",
+      "definitions": "Its sides are global multivariate minimization by sigma and conditional positive definiteness of the sigma-averaged pair kernel.",
+      "dependencies": "The standalone definition composes the sphere, averaging, energy, minimization and signed-test predicates.",
+      "hypotheses": "Continuity, permutation invariance and Gram invariance are the common kernel assumptions on both sides.",
+      "nonvacuity": "Constant kernels give nonvacuity and the registered cubic counterexample belongs to the same domain.",
+      "quantifiers": "The iff is asserted for every admissible real kernel at each included dimension and arity.",
+      "scope_and_credit": "The source authors posed the universal equivalence and proved necessity. The fixed TrureTuring declaration refutes the converse.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "669126a302c4659f1bcb47ad8892f8e65cb0f77f676a24b3d28ce68b0448b2e4",
+  "repository": "lean4human/L4H-20261209-203042-0417-BilykAveragedKernelCharacterization",
+  "reviewer_operation": "site-review-Ax0HSTy6S4sCKXQVOcpuLYhLiwqtSW7H56zbEbEfWRI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the frozen domain and quantifiers, normalized measure, admissibility, product energy, averaged pair kernel, global minimization and signed quadratic test. They preserve the universal biconditional posed in §5. Theorem 5.3(i) gives necessity and the paragraph after the theorem leaves the global converse open. The uniqueness assumption and local conclusion in part (ii) belong to the cited partial result, and the fixed TrureTuring refutation receives separate credit.",
+  "source_digest": "a10ebfe2ae73095ecbffb94d3a57ac93935162ba6ce681d7d5d7b83205793c41",
+  "target_id": "proposition"
+}

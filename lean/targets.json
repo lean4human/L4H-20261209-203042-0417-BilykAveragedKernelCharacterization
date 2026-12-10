@@ -24,6 +24,30 @@
           "value": "该猜想询问，对除两个变量以外的其余变量取平均后，所得二元核是否仍包含足够的信息，以判定球面均匀测度能否全局极小化多元能量。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes d equal to two and n equal to three, where one input is averaged. Equal-mass pairs include the zero pair, and minimizer ties are allowed.",
+        "correspondence": {
+          "conclusion": "Normalized uniform surface measure globally minimizes the multivariate energy if and only if its surface-averaged pair kernel is conditionally positive definite.",
+          "correspondence": "The sphere subtype, normalized surface measure, product integral, Fin.append averaging and equal-mass cross-term formula match the frozen manuscript.",
+          "definitions": "The manuscript follows the sphere setup and Gram invariance of §5, the product energy and potential (2.3)–(2.5), and the mass-zero test of Definition 2.1.",
+          "hypotheses": "The real n-input kernel for d ≥ 2 and n ≥ 3 is continuous, permutation symmetric and invariant under a common orthogonal map.",
+          "reviewer": "site-review-Ax0HSTy6S4sCKXQVOcpuLYhLiwqtSW7H56zbEbEfWRI",
+          "scope": "The target spells out d ≥ 2 and n ≥ 3. The conjecture paragraph is in the §5 sphere setting and has no separate d = 1 discussion.",
+          "source_statement": "The paragraphs immediately before and after Theorem 5.3 in §5 of arXiv:2104.03410v1 state the conjecture and identify its unanswered global converse."
+        },
+        "dependencies": "The target uses Mathlib for Euclidean geometry, orthogonal maps, normalization and integrals. Theorems from the source and the later refutation are separate from the target.",
+        "domains": "The domain is the real Euclidean unit sphere. Multivariate competitors are all Borel probabilities, and the pair test is over finite signed Borel measures of mass zero.",
+        "evidence": {
+          "audit_sha256": "06e2ea7c2d1dcb61acc21ca87b8e5fc9b97916b3fea668c26aadcf7401f6d1ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "669126a302c4659f1bcb47ad8892f8e65cb0f77f676a24b3d28ce68b0448b2e4"
+        },
+        "nonvacuity": "Surface and Dirac probabilities exist in the included dimensions, constant kernels satisfy admissibility, and differences of distinct Dirac probabilities give nonzero signed tests.",
+        "preparer": "site-publication-3750f3ce296599722cb0d2a1445d58a905b01bba",
+        "reviewer": "site-review-Ax0HSTy6S4sCKXQVOcpuLYhLiwqtSW7H56zbEbEfWRI",
+        "source_sha256": "a10ebfe2ae73095ecbffb94d3a57ac93935162ba6ce681d7d5d7b83205793c41",
+        "target_digest": "63d006b1495e782cedc4f5a800a096bd7f94fb8d5523f680ebe2295be6ea1225"
+      },
       "source": {
         "authors": [
           "Dmitriy Bilyk",
@@ -39,7 +63,7 @@
         "revision": "3750f3ce296599722cb0d2a1445d58a905b01bba",
         "sha256": "a10ebfe2ae73095ecbffb94d3a57ac93935162ba6ce681d7d5d7b83205793c41"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "63d006b1495e782cedc4f5a800a096bd7f94fb8d5523f680ebe2295be6ea1225"
     }
   }
